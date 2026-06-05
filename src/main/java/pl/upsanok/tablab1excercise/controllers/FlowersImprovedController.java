@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import pl.upsanok.tablab1excercise.controllers.dto.Flower;
+import pl.upsanok.tablab1excercise.Flower;
+import pl.upsanok.tablab1excercise.services.FlowersService;
 
 @RestController()
 @CrossOrigin(origins = {"http://localhost:3000", "https://tab-front-production.up.railway.app"})
@@ -33,8 +34,8 @@ public class FlowersImprovedController {
       @PathVariable String userName,
       @RequestBody Flower flower
   ) {
-    boolean result = flowersService.saveFavouriteFlowerFor(userName, flower.name());
-    return ResponseEntity.ok(Flower.builder().name("testowa").build());
+    boolean result = flowersService.saveFavouriteFlowerFor(userName, flower.getName());
+    return ResponseEntity.ok(new Flower(null, "testowa"));
   }
 }
 
